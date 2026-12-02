@@ -18,6 +18,12 @@ Limitaciones conocidas de los datos:
 - Fecha (en muchas solo año y mes), resultado, jueces y carátula se extrajeron automáticamente. Ante la duda, verificar en el texto (`--ficha`).
 - En las sentencias cada juez vota por separado ("A la cuestión planteada, el señor juez de cámara doctor ... dijo:"). Los considerandos se numeran dentro de cada voto, así que el mismo número de considerando puede repetirse en una ficha.
 
+## Antes de buscar: período
+
+Si la consulta no indica años (por ejemplo "desde 2022", "de 2019 a 2021", "todos los años"), PREGUNTAR antes de buscar, con la herramienta de preguntas si está disponible, ofreciendo: "Todos los años" (recomendado si importa la exhaustividad), "Últimos 3 años", "Últimos 5 años" y la opción de indicar un rango. Si Martín ya indicó el período, no preguntar. Aplicar el período elegido con `--anio DESDE-HASTA` en todas las búsquedas y decirlo en la línea final ("Revisadas N fichas de AAAA a AAAA").
+
+Para ahorrar tiempo y créditos: empezar cada concepto con `--solo-lista`, leer completos solo los considerandos de las fichas candidatas y usar `--contexto 200` cuando alcance con un fragmento corto.
+
 ## Método de búsqueda obligatorio
 
 Seguir SIEMPRE estos pasos, aunque la consulta parezca simple.
