@@ -9,4 +9,4 @@ python3 buscar.py --ficha 2024-B-0237
 python3 buscar.py -h
 ```
 
-Para consultar desde Claude, en cualquier chat: "buscá en martinlimeres/penal-cambiario-sentencias ...". El método de búsqueda y el procedimiento para agregar resoluciones están en CLAUDE.md.
+Para consultar desde Claude, en cualquier chat: "buscá en martinlimeres/jurisprudencia-penal-cambiario ...". El método de búsqueda y el procedimiento para agregar resoluciones están en CLAUDE.md.
