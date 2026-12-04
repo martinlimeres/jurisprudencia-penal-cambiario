@@ -12,6 +12,7 @@ Quien consulta es Martín, prosecretario de la vocalía de la Dra. Carolina Robi
 - `INDICE.csv`: los mismos datos en tabla (separador `;`), con el origen (selección original o búsqueda en DocFetcher) y los duplicados descartados.
 - `DESCARTADAS.csv`: resoluciones que trajo la búsqueda pero quedaron afuera, con el motivo.
 - `buscar.py`: buscador sobre el texto completo. Ver `python3 buscar.py -h`. Filtros útiles: `--sala`, `--anio`, `--resultado` (confirma, revoca, parcial, nulidad, multa), `--juez` (busca en los votos: Hornos, Robiglio, Grabivker, Bonzón, Repetto), `--imputado` (busca en la carátula).
+- `temas.py`: asigna etiquetas temáticas a cada ficha (línea `temas:` y columna `temas` del índice). Tipo de operación (exportaciones sin ingreso o liquidación, importaciones, compraventa de moneda sin autorización, egreso de divisas), incisos del art. 1 citados (a, b, c, e, f) y temas: prescripción, secuela de juicio, ley penal más benigna, decreto 609/19, comunicaciones del B.C.R.A. y ley penal en blanco, dolo, culpa, error, principio de culpabilidad, responsabilidad de la persona jurídica y directivos, infracción formal o delito de peligro, fuerza mayor, inconstitucionalidad, nulidad, plazo razonable, non bis in idem, monto de la multa, multa en moneda extranjera y conversión a pesos, condena condicional, eximición de costas. `python3 buscar.py --temas` lista las etiquetas con su cantidad; `--tema` filtra por ellas. Se detectan por frases típicas: sirven para acotar, pero NO reemplazan la búsqueda en el texto completo. Para ver por qué una ficha tiene una etiqueta: `python3 temas.py --ficha ID`.
 
 Limitaciones conocidas de los datos:
 - Muchos PDF son escaneos con errores de OCR. `buscar.py` tolera tildes, mayúsculas, espacios y las confusiones 1/l/i, 0/o, 5/s; aun así, siempre probar variantes.
@@ -29,7 +30,7 @@ Para ahorrar tiempo y créditos: empezar cada concepto con `--solo-lista`, leer 
 Seguir SIEMPRE estos pasos, aunque la consulta parezca simple.
 
 1. **Descomponer la consulta** en conceptos y armar variantes: raíces (`liquidac`, `ingreso de divisas`, `negociac`, `exporta`, `prescrip`, `multa`, `dolo`, `culpa`, `ley penal mas benigna`, `retroactiv`), sinónimos y giros habituales ("falta de ingreso y liquidación de divisas", "en término", "plazo para el ingreso", "permiso de embarque", "operación de cambio", "mercado único y libre de cambios", "comunicación 'A'", "infracción formal", "delito de peligro", "error de prohibición", "responsabilidad de la persona jurídica", "multa en moneda extranjera", "conversión a pesos"), y las normas (art. 1 incs. a, b, c, e, f, art. 2, arts. 8, 15, 18, 19 de la ley 19.359; arts. 2, 4, 59, 62, 67 del C.P.; decreto 609/19; comunicaciones del B.C.R.A.; arts. 143 y 144 del C.P.M.P.).
-2. **Buscar de lo amplio a lo específico**, sin filtros primero: cada concepto por separado (`--solo-lista`), combinados en el mismo considerando (por defecto) y con `--cerca 800`. Después, filtros si la consulta los pide.
+2. **Buscar de lo amplio a lo específico**, sin filtros primero: cada concepto por separado (`--solo-lista`), combinados en el mismo considerando (por defecto) y con `--cerca 800`. Después, filtros si la consulta los pide. Si se usa `--tema`, repetir al menos una búsqueda sin ese filtro para no perder fichas que la etiqueta no detectó.
 3. **Saturación**: seguir probando variantes hasta que dos rondas seguidas no agreguen fichas nuevas.
 4. **Leer antes de citar**: leer el considerando completo (`--considerando ID N` o `--completo`) y confirmar que el pasaje trata el punto.
 5. **Distinguir quién habla**: lo que decidió el juzgado, lo que planteó la defensa o el B.C.R.A., y el voto de cada juez. Indicar siempre de quién es el voto y si fue el voto que formó mayoría, si concurre o si es disidencia ("por mayoría", "en disidencia").
@@ -55,6 +56,6 @@ Cuando Martín pase nuevos PDF:
 1. Guardarlos en una carpeta temporal fuera del repositorio y correr `python3 agregar.py CARPETA` (simulación). Requiere `pdftotext` (poppler-utils).
 2. El script detecta duplicadas y clasifica en BASE (cambiaria, en acuerdo con "cuestión planteada"), FUERA (no cambiaria, honorarios, competencia, recusaciones, recursos extraordinarios) o REVISAR (cambiaria en formato "VISTOS").
 3. Leer los REVISAR y decidir con `--incluir` o `--excluir`; controlar por muestreo los demás.
-4. Aplicar con `--aplicar`, hacer commit y push, e informar a Martín el resultado.
+4. Aplicar con `--aplicar`, correr `python3 temas.py --aplicar` para etiquetar las fichas nuevas, hacer commit y push, e informar a Martín el resultado.
 
 Búsqueda usada en DocFetcher para armar la base: `+("19.359" OR "24.144") +("cuestión planteada" OR "cuestion planteada")`.
